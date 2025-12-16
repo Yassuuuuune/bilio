@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Book;
 
 class BookController extends Controller
 {
@@ -11,7 +12,8 @@ class BookController extends Controller
      */
     public function index()
     {
-        //
+        $books = Book::all();
+        return view("book.index", compact("books"));
     }
 
     /**
@@ -19,7 +21,7 @@ class BookController extends Controller
      */
     public function create()
     {
-        //
+        return view("book.create");
     }
 
     /**
