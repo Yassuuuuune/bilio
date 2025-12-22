@@ -29,7 +29,35 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            "designation" => "required|string|max:255",
+            "type" => "required|string|max:255",
+            "langue" => "required|string|max:255",
+            "editeur" => "required|string|max:255",
+            "auteur" => "required|string|max:255",
+            "prix" => "required|numeric",
+            "description" => "required|string",
+            "cover" => "nullable|file|image|mimes:jpeg,png,jpg,svg|max:2048",
+        ]);
+
+        if ($request->hasFile("cover")) {
+            $coverName = time() . "_" . $request->file("cover")->getClientOriginalName();
+            $request->file("cover")->move(public_path("covers"), $coverName);
+        } else {
+            $coverName = "no_cover.jpg";
+        }
+
+        Book::create([
+            "designation" => $request->designation,
+            "type" => $request->type,
+            "langue" => $request->langue,
+            "editeur" => $request->editeur,
+            "auteur" => $request->auteur,
+            "prix" => $request->prix,
+            "description" => $request->description,
+            "cover" => $coverName,
+        ]);
+        return redirect()->route("book.index")->with("success", "Book $request->designation created successfully.");
     }
 
     /**
