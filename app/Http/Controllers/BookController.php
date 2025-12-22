@@ -59,8 +59,14 @@ class BookController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Book $book)
     {
-        //
+        if ($book->delete()) {
+            if ($book->cover !== "no_cover.jpg") {
+                unlink(public_path("covers/") . $book->cover);
+            }
+            return redirect()->back()->with("success", "Book $book->designation deleted successfully.");
+        }
+        return redirect()->back()->with("error", "An error occurred while deleting the book $book->designation.");
     }
 }
