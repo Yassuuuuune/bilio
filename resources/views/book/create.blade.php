@@ -60,7 +60,7 @@
                                 @enderror
                             </div>
                         </div>
-                        <div {{-- class="grid grid-cols-1 sm:grid-cols-2 gap-6" --}}>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="cover" class="sr-only">Cover</label>
                                 <div class="flex items-center gap-4">
@@ -74,10 +74,13 @@
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
-                            {{-- <div>
+                            <div>
                                 <label for="categorie" class="sr-only">Categorie</label>
-                                <input type="text" name="categorie" id="categorie" class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Categorie">
-                            </div> --}}
+                                <input type="text" value="{{ old('categorie') }}" name="categorie" id="categorie" class="w-full px-4 py-3 rounded-md bg-gray-100 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Categorie">
+                                @error('categorie')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
                         </div>
                         <div>
                             <label for="description" class="sr-only">Description</label>
