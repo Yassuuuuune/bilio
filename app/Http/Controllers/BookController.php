@@ -42,7 +42,8 @@ class BookController extends Controller
         ]);
 
         if ($request->hasFile("cover")) {
-            $coverName = time() . "_" . $request->file("cover")->getClientOriginalName();
+            $coverName =
+                time() . "_" . $request->file("cover")->getClientOriginalName();
             $request->file("cover")->move(public_path("covers"), $coverName);
         } else {
             $coverName = "no_cover.jpg";
@@ -59,7 +60,12 @@ class BookController extends Controller
             "description" => $request->description,
             "cover" => $coverName,
         ]);
-        return redirect()->route("book.index")->with("success", "Book $request->designation created successfully.");
+        return redirect()
+            ->route("book.index")
+            ->with(
+                "success",
+                "Book $request->designation created successfully.",
+            );
     }
 
     /**
@@ -99,7 +105,8 @@ class BookController extends Controller
             if ($book->cover !== "no_cover.jpg") {
                 unlink(public_path("covers/") . $book->cover);
             }
-            $coverName = time() . "_" . $request->file("cover")->getClientOriginalName();
+            $coverName =
+                time() . "_" . $request->file("cover")->getClientOriginalName();
             $request->file("cover")->move(public_path("covers"), $coverName);
         } else {
             $coverName = $book->cover;
@@ -116,7 +123,9 @@ class BookController extends Controller
             "description" => $request->description,
             "cover" => $coverName,
         ]);
-        return redirect()->route("book.index")->with("success", "$book->designation updated successfully.");
+        return redirect()
+            ->route("book.index")
+            ->with("success", "$book->designation updated successfully.");
     }
 
     /**
@@ -124,12 +133,12 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
-        if ($book->delete()) {
-            if ($book->cover !== "no_cover.jpg") {
-                unlink(public_path("covers/") . $book->cover);
-            }
-            return redirect()->back()->with("success", "Book $book->designation deleted successfully.");
+        if ($book->cover !== "no_cover.jpg") {
+            unlink(public_path("covers/") . $book->cover);
         }
-        return redirect()->back()->with("error", "An error occurred while deleting the book $book->designation.");
+        $book->delete();
+        return redirect()
+            ->back()
+            ->with("success", "Book $book->designation deleted successfully.");
     }
 }

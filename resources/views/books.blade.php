@@ -77,7 +77,7 @@
                             <div class="flex items-center">
                                 <img src="https://placehold.co/80x110" alt="Book Cover" class="w-20 h-auto object-cover rounded-md mr-4">
                                 <div>
-                                    <a href="{{ route("books.details") }}" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Livre 1</a>
+                                    <a href="" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Livre 1</a>
                                     <ul class="flex flex-wrap gap-x-4 text-sm text-gray-500 mt-1">
                                         <li>Tech</li>
                                         <li>CSS, HTML</li>
@@ -86,7 +86,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <a href="{{ route("books.details") }}" class="text-blue-600 hover:underline">Détails</a>
+                                <a href="" class="text-blue-600 hover:underline">Détails</a>
                                 <span class="block text-lg font-semibold text-gray-900 mt-1">$35</span>
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                             <div class="flex items-center">
                                 <img src="https://placehold.co/80x110" alt="Book Cover" class="w-20 h-auto object-cover rounded-md mr-4">
                                 <div>
-                                    <a href="{{ route("books.details") }}" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Livre 2</a>
+                                    <a href="" class="text-lg font-semibold text-gray-900 hover:text-blue-600">Livre 2</a>
                                     <ul class="flex flex-wrap gap-x-4 text-sm text-gray-500 mt-1">
                                         <li>Science</li>
                                         <li>Physics</li>
@@ -104,7 +104,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <a href="{{ route("books.details") }}" class="text-blue-600 hover:underline">Détails</a>
+                                <a href="" class="text-blue-600 hover:underline">Détails</a>
                                 <span class="block text-lg font-semibold text-gray-900 mt-1">$50</span>
                             </div>
                         </div>

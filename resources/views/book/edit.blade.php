@@ -9,7 +9,7 @@
                 <h2 class="text-4xl font-extrabold text-gray-900">Modifier un livre.</h2>
             </div>
                 <!-- Form -->
-                <div class="bg-white p-8 rounded-lg border border-gray-200 shadow-lg max-w-[800px] mx-auto">
+                <div class="bg-white p-8 rounded-lg border border-gray-200 shadow-lg max-w-200 mx-auto">
                     <form class="space-y-6" action="{{ route('book.update', $book->id) }}" method="post" enctype="multipart/form-data">
                         @csrf
                         @method('PATCH')
