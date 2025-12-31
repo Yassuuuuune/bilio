@@ -62,10 +62,7 @@ class BookController extends Controller
         ]);
         return redirect()
             ->route("book.index")
-            ->with(
-                "success",
-                "Book $request->designation created successfully.",
-            );
+            ->with("success", "$request->designation created successfully.");
     }
 
     /**
@@ -139,6 +136,6 @@ class BookController extends Controller
         $book->delete();
         return redirect()
             ->back()
-            ->with("success", "Book $book->designation deleted successfully.");
+            ->with("success", "$book->designation deleted successfully.");
     }
 }
