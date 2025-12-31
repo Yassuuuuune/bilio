@@ -66,7 +66,7 @@ class BookController extends Controller
 
         return redirect()
             ->route("book.index")
-            ->with("success", "$request->designation created successfully.");
+            ->with("success", "$book->designation created successfully.");
     }
 
     /**
