@@ -10,18 +10,11 @@
             </div>
 
             {{-- Flash messages --}}
-            @if (session('success') || session('error'))
-                <div class="max-w-3xl mx-auto mb-6">
-                    @foreach (['success', 'error'] as $msgType)
-                        @if (session($msgType))
-                            <div class="p-4 rounded-md text-sm mb-2 {{ $msgType === 'success' ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800' }}">
-                                {{ session($msgType) }}
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
+            @if(session("success") || session("error"))
+                <x-alert status="{{ session('success') ? 'success' : 'error'}}">
+                    {{session("success") ? session("success") : session("error")}}
+                </x-alert>
             @endif
-
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                 @foreach ($books as $book)
                     <div
