@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Book;
+use Illuminate\Support\Facades\Log;
 
 class BookController extends Controller
 {
@@ -49,7 +50,7 @@ class BookController extends Controller
             $coverName = "no_cover.jpg";
         }
 
-        Book::create([
+        $book = Book::create([
             "designation" => $request->designation,
             "type" => $request->type,
             "langue" => $request->langue,
@@ -60,6 +61,9 @@ class BookController extends Controller
             "description" => $request->description,
             "cover" => $coverName,
         ]);
+
+        Log::info("new book was created", ["id" => $book->id]);
+
         return redirect()
             ->route("book.index")
             ->with("success", "$request->designation created successfully.");
@@ -120,6 +124,9 @@ class BookController extends Controller
             "description" => $request->description,
             "cover" => $coverName,
         ]);
+        
+        Log::info("a book was updated", ["id" => $book->id]);
+
         return redirect()
             ->route("book.index")
             ->with("success", "$book->designation updated successfully.");
@@ -134,6 +141,9 @@ class BookController extends Controller
             unlink(public_path("covers/") . $book->cover);
         }
         $book->delete();
+
+        Log::info("a book was deleted", ["id" => $book->id]);
+
         return redirect()
             ->back()
             ->with("success", "$book->designation deleted successfully.");
