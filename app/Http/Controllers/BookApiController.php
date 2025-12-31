@@ -31,28 +31,18 @@ class BookApiController extends Controller
             "categorie" => "required|string|max:255",
             "prix" => "required|numeric",
             "description" => "required|string",
-            "cover" => "nullable|file|image|mimes:jpeg,png,jpg,svg|max:2048",
         ]);
 
-        if ($request->hasFile("cover")) {
-            $coverName =
-                time() . "_" . $request->file("cover")->getClientOriginalName();
-            $request->file("cover")->move(public_path("covers"), $coverName);
-        } else {
-            $coverName = "no_cover.jpg";
-        }
-
-        $book = Book::create([
-            "designation" => $request->designation,
-            "type" => $request->type,
-            "langue" => $request->langue,
-            "editeur" => $request->editeur,
-            "auteur" => $request->auteur,
-            "prix" => $request->prix,
-            "cagtegorie" => $request->categorie,
-            "description" => $request->description,
-            "cover" => $coverName,
-        ]);
+        $book = new Book();
+        $book->designation =  $request->input("designation");
+        $book->type = $request->input("type");
+        $book->langue = $request->input("langue");
+        $book->editeur = $request->input("editeur");
+        $book->auteur = $request->input("auteur");
+        $book->categorie = $request->input("categorie");
+        $book->prix = $request->input("prix");
+        $book->description = $request->input("description");
+        $book->save();
 
         Log::info("new book was created", ["id" => $book->id]);
 
@@ -65,16 +55,24 @@ class BookApiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Book $book)
+    public function show(string $id)
     {
+        $book = Book::find($id);
+        if (!$book) {
+            return response()->json(["message" => "book not found"], 404);
+        }
         return response()->json($book);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Book $book)
+    public function update(Request $request, string $id)
     {
+        $book = Book::find($id);
+        if (!$book) {
+            return response()->json(["message" => "book not found"], 404);
+        }
         $request->validate([
             "designation" => "required|string|max:255",
             "type" => "required|string|max:255",
@@ -84,31 +82,16 @@ class BookApiController extends Controller
             "categorie" => "required|string|max:255",
             "prix" => "required|numeric",
             "description" => "required|string",
-            "cover" => "nullable|file|image|mimes:jpeg,png,jpg,svg|max:2048",
         ]);
-
-        if ($request->hasFile("cover")) {
-            if ($book->cover !== "no_cover.jpg") {
-                unlink(public_path("covers/") . $book->cover);
-            }
-            $coverName =
-                time() . "_" . $request->file("cover")->getClientOriginalName();
-            $request->file("cover")->move(public_path("covers"), $coverName);
-        } else {
-            $coverName = $book->cover;
-        }
-
-        $book->update([
-            "designation" => $request->designation,
-            "type" => $request->type,
-            "langue" => $request->langue,
-            "editeur" => $request->editeur,
-            "auteur" => $request->auteur,
-            "categorie" => $request->categorie,
-            "prix" => $request->prix,
-            "description" => $request->description,
-            "cover" => $coverName,
-        ]);
+        
+        $book->designation =  $request->input("designation");
+        $book->type = $request->input("type");
+        $book->langue = $request->input("langue");
+        $book->editeur = $request->input("editeur");
+        $book->auteur = $request->input("auteur");
+        $book->categorie = $request->input("categorie");
+        $book->prix = $request->input("prix");
+        $book->description = $request->input("description");
         
         Log::info("a book was updated", ["id" => $book->id]);
 
@@ -121,8 +104,12 @@ class BookApiController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Book $book)
+    public function destroy(string $id)
     {
+        $book = Book::find($id);
+        if (!$book) {
+            return response()->json(["message" => "book not found"], 404);
+        }
         if ($book->cover !== "no_cover.jpg") {
             unlink(public_path("covers/") . $book->cover);
         }
