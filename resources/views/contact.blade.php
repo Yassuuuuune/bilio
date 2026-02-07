@@ -1,7 +1,6 @@
 @extends("layouts.app")
 @section("title", "Bibliothèque en ligne - Contact")
 @section("content")
-
     <!-- Main Content -->
     <main class="py-12">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">

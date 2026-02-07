@@ -11,9 +11,9 @@
 
             {{-- Flash messages --}}
             @if(session("success") || session("error"))
-                <x-alert status="{{ session('success') ? 'success' : 'error'}}">
+                <x-app.alert status="{{ session('success') ? 'success' : 'error'}}">
                     {{session("success") ? session("success") : session("error")}}
-                </x-alert>
+                </x-app.alert>
             @endif
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                 @foreach ($books as $book)
