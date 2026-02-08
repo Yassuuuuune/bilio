@@ -1,13 +1,19 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 
 Route::view("/", "index")->name("index");
 Route::view("/about", "about")->name("about");
 Route::view("/contact", "contact")->name("contact");
-Route::view("/books", "books")->name("books");
+Route::get("/books", function () {
+    $books = Book::paginate(5);
+    return view("books", [
+        "books" => $books
+    ]);
+})->name("books");
 
 Route::resource("book", BookController::class);
 
@@ -21,4 +27,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
