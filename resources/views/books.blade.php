@@ -19,11 +19,12 @@
                         <div>
                             <h5 class="font-semibold text-gray-800 mb-3">Categories</h5>
                             <select name="category"
+                                onchange="updateQueryString('category', this.value)"
                                 class="w-full bg-gray-50 border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm p-2.5">
-                                <option value="">Tout</option>
-                                <option value="">Documentaires</option>
-                                <option value="">Poésie</option>
-                                <option value="">Mangas</option>
+                                <option value="Tout">Tout</option>
+                                <option value="Documentaires">Documentaires</option>
+                                <option value="Poésie">Poésie</option>
+                                <option value="Mangas">Mangas</option>
                             </select>
                         </div>
 
@@ -69,12 +70,13 @@
                         <span class="text-gray-600">{{ $books->total() }} Livres trouvé</span>
                         <div class="flex items-center">
                             <span class="text-gray-600 mr-2">Trier par:</span>
-                            <select name="sort"
+                            <select name="sort_by"
+                                onchange="updateQueryString('sort_by', this.value)"
                                 class="bg-gray-50 border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm p-2">
-                                <option value="">None</option>
-                                <option value="">Date</option>
-                                <option value="">Prix</option>
-                                <option value="">Titre</option>
+                                <option value="" {{ request('sort_by') === "" ? "selected" : "" }}>None</option>
+                                <option value="date" {{ request('sort_by') === "date" ? "selected" : "" }}>Date</option>
+                                <option value="prix" {{ request('sort_by') === "prix" ? "selected" : "" }}>Prix</option>
+                                <option value="titre" {{ request('sort_by') === "titre" ? "selected" : "" }}>Titre</option>
                             </select>
                         </div>
                     </div>
@@ -160,4 +162,18 @@
             </div>
         </div>
     </main>
+    <script>
+        function updateQueryString(key, value) {
+            let url = new URL(window.location.href);
+
+            if (value) {
+                url.searchParams.set(key, value);
+            }else {
+                console.log("here");
+                url.searchParams.delete(key);
+            }
+
+            window.location.href = url.toString();
+        }
+    </script>
 @endsection

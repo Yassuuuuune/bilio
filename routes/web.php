@@ -1,17 +1,30 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Models\Book;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BookController;
+use App\Models\Book;
 
 Route::view("/", "index")->name("index");
 Route::view("/about", "about")->name("about");
 Route::view("/contact", "contact")->name("contact");
-Route::get("/books", function () {
-    $books = Book::paginate(5);
+Route::get("/books", function (Request $request) {
+    $books = Book::query();
+    
+    $order = match($request->input('sort_by')) {
+        "date" =>"created_at",
+        "prix" => "prix",
+        "titre" => "designation",
+        default => null,
+    };
+
+    if ($order) {
+        $books->orderBy($order);
+    }
+
     return view("books", [
-        "books" => $books
+        "books" => $books->paginate(5)->withQueryString()
     ]);
 })->name("books");
 
