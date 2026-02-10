@@ -21,42 +21,36 @@
                             <select name="category"
                                 onchange="updateQueryString('category', this.value)"
                                 class="w-full bg-gray-50 border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm p-2.5">
-                                <option value="Tout">Tout</option>
-                                <option value="Documentaires">Documentaires</option>
-                                <option value="Poésie">Poésie</option>
-                                <option value="Mangas">Mangas</option>
+                                <option value="" {{  !request('category') ? "selected" : ""  }}>Tout</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->name }}" {{ request('category') === $category->name ? "selected" : "" }}>{{ $category->name }}</option>
+                                @endforeach
                             </select>
                         </div>
 
                         <div>
                             <h5 class="font-semibold text-gray-800 mb-3">Type</h5>
                             <div class="space-y-2">
-                                <label class="flex items-center text-gray-600">
-                                    <input type="checkbox"
-                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                                    <span class="ml-2">Texte</span>
-                                </label>
-                                <label class="flex items-center text-gray-600">
-                                    <input type="checkbox"
-                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                                    <span class="ml-2">Audible</span>
-                                </label>
+                                @foreach($types as $type)
+                                    <label class="flex items-center text-gray-600">
+                                        <input type="checkbox"
+                                            class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                        <span class="ml-2">{{ $type->name }}</span>
+                                    </label>
+                                @endforeach
                             </div>
                         </div>
 
                         <div>
                             <h5 class="font-semibold text-gray-800 mb-3">Tags</h5>
                             <div class="space-y-2">
-                                <label class="flex items-center text-gray-600">
-                                    <input type="checkbox"
-                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                                    <span class="ml-2">HTML</span>
-                                </label>
-                                <label class="flex items-center text-gray-600">
-                                    <input type="checkbox"
-                                        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                                    <span class="ml-2">Laravel</span>
-                                </label>
+                                @foreach($tags as $tag)
+                                    <label class="flex items-center text-gray-600">
+                                        <input type="checkbox"
+                                            class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                        <span class="ml-2">{{ $tag->name }}</span>
+                                    </label>
+                                @endforeach
                             </div>
                         </div>
 
@@ -169,7 +163,6 @@
             if (value) {
                 url.searchParams.set(key, value);
             }else {
-                console.log("here");
                 url.searchParams.delete(key);
             }
 

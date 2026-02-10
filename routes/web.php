@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Category;
+use App\Models\Tag;
+use App\Models\Type;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
@@ -24,7 +27,10 @@ Route::get("/books", function (Request $request) {
     }
 
     return view("books", [
-        "books" => $books->paginate(5)->withQueryString()
+        "books" => $books->paginate(5)->withQueryString(),
+        "categories" => Category::all(),
+        "tags" => Tag::all(),
+        "types" => Type::all()
     ]);
 })->name("books");
 
