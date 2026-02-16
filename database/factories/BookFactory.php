@@ -33,17 +33,10 @@ class BookFactory extends Factory
                 "Allemand",
             ]),
             "editeur" => $this->faker->company(),
-            "categorie" => $this->faker->randomElement([
-                "Classique",
-                "Science Fiction",
-                "Fantastique",
-                "Horreur",
-                "Romance",
-                "Mystere",
-            ]),
             "prix" => $this->faker->randomFloat(2, 0, 900),
             "auteur" => $this->faker->name(),
             "cover" => "no_cover.jpg",
+            "category_id" => $this->faker->randomElement([1, 2, 3, 4, 5, 6]),
         ];
     }
 }

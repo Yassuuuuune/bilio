@@ -18,11 +18,14 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            "name" => "Test User",
+            "email" => "test@example.com",
         ]);
 
         // Seed books
+        $this->call(CategorySeeder::class);
         $this->call(BookSeeder::class);
+        $this->call(TagSeeder::class);
+        $this->call(TypeSeeder::class);
     }
 }

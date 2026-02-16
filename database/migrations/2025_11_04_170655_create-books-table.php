@@ -17,10 +17,10 @@ return new class extends Migration {
             $table->string("type")->default("Texte");
             $table->string("langue")->default("Francais");
             $table->string("editeur")->default("Anonyme");
-            $table->string("categorie")->default("Nouveau");
             $table->double("prix")->default("0");
             $table->string("auteur")->default("Anonyme");
             $table->string("cover")->default("no_cover.jpg");
+            $table->foreignId("category_id")->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }

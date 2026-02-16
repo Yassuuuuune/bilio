@@ -102,12 +102,15 @@
                         @endforeach
                     </div>
 
-                    <div>
+                    <div class="mt-8">
                         @if($books->total() > 0)
+                            @if(min($books->perPage() * $books->currentPage(), $books->total()) - $books->perPage() + 1 >= 1)
                             <p class="w-full text-center text-sm text-gray-500">Affichons
                                 {{ min($books->perPage() * $books->currentPage(), $books->total()) - $books->perPage() + 1 }} à
                                 {{ min($books->perPage() * $books->currentPage(), $books->total()) }} de {{ $books->total() }}
-                                résultats</p>
+                                résultats
+                            </p>
+                            @endif
                         @else
                             <p class="w-full text-center text-sm text-gray-500">Résultats vides</p>
                         @endif
@@ -115,7 +118,7 @@
                     <!-- Pagination -->
 
                     @if ($books->total() > $books->perPage())
-                        <div class="mt-12 flex justify-center">
+                        <div class="mt-4 flex justify-center">
                             <nav class="flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
                                 @if ($books->currentPage() > 1)
                                     <a href="{{ $books->url($books->currentPage() - 1) }}"
