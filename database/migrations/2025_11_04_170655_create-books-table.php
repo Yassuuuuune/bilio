@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create("books", function (Blueprint $table) {
             $table->id();
-            $table->string("designation")->unique()->require();
+            $table->string("designation")->unique();
             $table->text("description");
             $table->string("type")->default("Texte");
             $table->string("langue")->default("Francais");
@@ -20,7 +20,7 @@ return new class extends Migration {
             $table->double("prix")->default("0");
             $table->string("auteur")->default("Anonyme");
             $table->string("cover")->default("no_cover.jpg");
-            $table->foreignId("category_id")->constrained()->nullOnDelete();
+            $table->foreignId("category_id")->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }

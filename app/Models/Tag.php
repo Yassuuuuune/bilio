@@ -9,4 +9,11 @@ class Tag extends Model
 {
     /** @use HasFactory<\Database\Factories\TagsFactory> */
     use HasFactory;
+
+    protected $fillable = ['name'];
+
+    public function books()
+    {
+        return $this->belongsToMany(Book::class);
+    }
 }

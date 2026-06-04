@@ -9,4 +9,6 @@ class Type extends Model
 {
     /** @use HasFactory<\Database\Factories\TypeFactory> */
     use HasFactory;
+
+    protected $fillable = ['name'];
 }

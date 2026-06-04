@@ -39,7 +39,7 @@ class BookApiController extends Controller
         $book->langue = $request->input("langue");
         $book->editeur = $request->input("editeur");
         $book->auteur = $request->input("auteur");
-        $book->categorie = $request->input("categorie");
+        $book->category_id = $request->input("categorie");
         $book->prix = $request->input("prix");
         $book->description = $request->input("description");
         $book->save();
@@ -89,7 +89,7 @@ class BookApiController extends Controller
         $book->langue = $request->input("langue");
         $book->editeur = $request->input("editeur");
         $book->auteur = $request->input("auteur");
-        $book->categorie = $request->input("categorie");
+        $book->category_id = $request->input("categorie");
         $book->prix = $request->input("prix");
         $book->description = $request->input("description");
         $book->save();
